@@ -140,10 +140,14 @@ Our tests run every pin step at 50 ns (a 10 MHz `cfg_clk`). Any slower rate work
 
 ### The demo
 
-`src/demo/demo.bit` (SHA-256 `a2c10278762a68271a1efcd8c6c3acb6b998bb81d0b1e33b75948ad29dc357d1`) programs:
+`src/demo/demo.bit` programs:
 
 - a 4-bit counter on `clk`, on `uo_out[3:0]` (bit 0 on `uo_out[0]`), cleared by `rst_n`;
 - `uo_out[4]` = `ui_in[0]` XOR `ui_in[1]`, combinational.
+
+Its SHA-256 is:
+
+`a2c10278762a68271a1efcd8c6c3acb6b998bb81d0b1e33b75948ad29dc357d1`
 
 It uses 7 of the 8 LUTs and 4 of the 8 flip-flops. The carries into bits 2 and 3 take one LUT each: a cell reads only
 its neighbours, and no cell is next to both of the cells that hold bits 0 and 1, so the carry is computed from one
@@ -244,17 +248,20 @@ with random inputs. Bottom: the start of the run.
 One rising `clk` edge of the demo, count 4 to 5. In RTL the outputs change at the edge. At gate level with the tt
 corner's cell delays, `uo_out[0]` follows 2.8 ns after the edge.
 
-Simulation (cocotb). RTL is the source; GL is the gate-level netlist from the routed layout; GL + SDF (standard delay
-format) adds the cell delays from timing analysis at that corner.
+Simulation (cocotb). RTL is the source; GL is the gate-level netlist from the routed layout; SDF (standard delay
+format) columns are the gate-level netlist with the cell delays from timing analysis at that corner. The demo runs
+40 cycles with random inputs against a model; the bit-flip check loads the demo with one configuration bit flipped,
+one at a time, and requires the outputs to differ; the half load stops a load half way at a configuration that would
+close a LUT loop; the first design (`example.bit`) checks all 8 outputs.
 
-| Check | RTL | GL | GL + SDF tt | GL + SDF ss | GL + SDF ff |
+| Check | RTL | GL | SDF tt | SDF ss | SDF ff |
 |---|---|---|---|---|---|
-| Load and read back the demo bitstream | 76 of 76 bits | 76 of 76 | 76 of 76 | 76 of 76 | 76 of 76 |
-| Demo, 40 clock cycles with random inputs, against a model | 0 differ | 0 differ | 0 differ | 0 differ | 0 differ |
-| One configuration bit flipped (3 bits tried, one at a time) | 3 of 3 seen | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
-| Load stopped half way at a configuration that would loop | 0 nets toggle | 0 | 0 | 0 | 0 |
-| First design (`example.bit`), 24 cycles, all 8 outputs | 0 differ | 0 differ | 0 differ | 0 differ | 0 differ |
-| `clk` rising edge to `uo_out[0]` | | | 2.8 ns | 5.7 ns | 1.6 ns |
+| Demo load and read-back | 76 of 76 bits | 76 of 76 | 76 of 76 | 76 of 76 | 76 of 76 |
+| Demo, 40 cycles against a model | 0 differ | 0 differ | 0 differ | 0 differ | 0 differ |
+| 1 bit flipped (3 tried) | 3 of 3 seen | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| Half load at a looping configuration | 0 nets toggle | 0 | 0 | 0 | 0 |
+| First design, 24 cycles | 0 differ | 0 differ | 0 differ | 0 differ | 0 differ |
+| `clk` to `uo_out[0]` | | | 2.8 ns | 5.7 ns | 1.6 ns |
 
 In RTL every one of the 76 bits was also flipped in turn: 4 flips close a LUT loop and are caught before simulation,
 53 of the other 72 change the demo's outputs, and the 19 that do not all belong to resources the demo does not use.
