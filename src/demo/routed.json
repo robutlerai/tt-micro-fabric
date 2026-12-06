@@ -9,15 +9,6 @@
         "router1/fullCleanupReroute": "1 ",
         "router1/cleanupReroute": "1 ",
         "router1/maxIterCnt": "200",
-        "place": "00000000000000000000000000000001",
-        "placer1/startTemp": "1.000000",
-        "placer1/minBelsForGridPick": "64",
-        "placer1/netShareWeight": "0.000000",
-        "placer1/constraintWeight": "10.000000",
-        "placerHeap/cellPlacementTimeout": "8",
-        "placerHeap/noCtrlSet": "0 ",
-        "placerHeap/netShareWeight": "0.000000",
-        "placerHeap/parallelRefine": "0 ",
         "pack": "00000000000000000000000000000001",
         "synth": "00000000000000000000000000000001",
         "placerHeap/timingWeight": "10 ",
@@ -37,7 +28,7 @@
       },
       "attributes": {
         "top": "00000000000000000000000000000001",
-        "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:18.1-49.10",
+        "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:19.1-50.10",
         "hdlname": "demo"
       },
       "ports": {
@@ -83,7 +74,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X1Y0/IO1",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:26.40-26.41"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:27.40-27.41"
           },
           "port_directions": {
             "I": "input"
@@ -100,7 +91,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X4Y0/IO1",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:25.40-25.42"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:26.40-26.42"
           },
           "port_directions": {
             "I": "input"
@@ -117,7 +108,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X2Y0/IO1",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:24.40-24.42"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:25.40-25.42"
           },
           "port_directions": {
             "I": "input"
@@ -134,7 +125,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X3Y3/IO1",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:23.40-23.42"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:24.40-24.42"
           },
           "port_directions": {
             "I": "input"
@@ -151,7 +142,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X4Y3/IO1",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:22.40-22.42"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:23.40-23.42"
           },
           "port_directions": {
             "I": "input"
@@ -168,7 +159,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X5Y2/IO0",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:21.40-21.43"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:22.40-22.43"
           },
           "port_directions": {
             "O": "output"
@@ -185,7 +176,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X0Y1/IO0",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:20.40-20.42"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:21.40-21.42"
           },
           "port_directions": {
             "O": "output"
@@ -202,7 +193,7 @@
           "attributes": {
             "BEL_STRENGTH": "00000000000000000000000000000110",
             "NEXTPNR_BEL": "X1Y0/IO0",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:19.40-19.42"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:20.40-20.42"
           },
           "port_directions": {
             "O": "output"
@@ -218,10 +209,10 @@
             "INIT": "0110"
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X1Y1/B0.LUT",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:48.51-48.79"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:49.25-49.53",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "O": "output",
@@ -241,10 +232,10 @@
             "INIT": "0110"
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X4Y1/B0.LUT",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:44.51-44.80"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:45.25-45.54",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "O": "output",
@@ -252,8 +243,8 @@
             "I0": "input"
           },
           "connections": {
-            "O": [ 123 ],
-            "I1": [ 127 ],
+            "O": [ 122 ],
+            "I1": [ 126 ],
             "I0": [ 109 ]
           }
         },
@@ -264,10 +255,10 @@
             "INIT": "0110"
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X2Y1/B0.LUT",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:39.51-39.80"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:40.25-40.54",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "O": "output",
@@ -275,8 +266,8 @@
             "I0": "input"
           },
           "connections": {
-            "O": [ 121 ],
-            "I1": [ 125 ],
+            "O": [ 120 ],
+            "I1": [ 124 ],
             "I0": [ 108 ]
           }
         },
@@ -287,10 +278,10 @@
             "INIT": "0110"
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X3Y2/B0.LUT",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:34.51-34.80"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:35.25-35.54",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "O": "output",
@@ -298,7 +289,7 @@
             "I0": "input"
           },
           "connections": {
-            "O": [ 119 ],
+            "O": [ 118 ],
             "I1": [ 106 ],
             "I0": [ 107 ]
           }
@@ -310,10 +301,10 @@
             "INIT": "0101"
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X4Y2/B0.LUT",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:31.51-31.71"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:32.25-32.45",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "O": "output",
@@ -331,10 +322,10 @@
             "INIT": "0010"
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X3Y1/B0.LUT",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:42.51-42.80"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:43.25-43.54",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "O": "output",
@@ -342,8 +333,8 @@
             "I0": "input"
           },
           "connections": {
-            "O": [ 127 ],
-            "I1": [ 121 ],
+            "O": [ 126 ],
+            "I1": [ 120 ],
             "I0": [ 108 ]
           }
         },
@@ -354,10 +345,10 @@
             "INIT": "0010"
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X2Y2/B0.LUT",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:37.51-37.80"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:38.25-38.54",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "O": "output",
@@ -365,8 +356,8 @@
             "I0": "input"
           },
           "connections": {
-            "O": [ 125 ],
-            "I1": [ 119 ],
+            "O": [ 124 ],
+            "I1": [ 118 ],
             "I0": [ 107 ]
           }
         },
@@ -376,10 +367,10 @@
           "parameters": {
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X4Y1/B0.FF0",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:45.33-45.61"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:46.7-46.35",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "Q": "output",
@@ -388,7 +379,7 @@
           },
           "connections": {
             "Q": [ 109 ],
-            "D": [ 123 ],
+            "D": [ 122 ],
             "C": [ 105 ]
           }
         },
@@ -398,10 +389,10 @@
           "parameters": {
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X2Y1/B0.FF0",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:40.33-40.61"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:41.7-41.35",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "Q": "output",
@@ -410,7 +401,7 @@
           },
           "connections": {
             "Q": [ 108 ],
-            "D": [ 121 ],
+            "D": [ 120 ],
             "C": [ 105 ]
           }
         },
@@ -420,10 +411,10 @@
           "parameters": {
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X3Y2/B0.FF0",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:35.33-35.61"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:36.7-36.35",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "Q": "output",
@@ -432,7 +423,7 @@
           },
           "connections": {
             "Q": [ 107 ],
-            "D": [ 119 ],
+            "D": [ 118 ],
             "C": [ 105 ]
           }
         },
@@ -442,10 +433,10 @@
           "parameters": {
           },
           "attributes": {
-            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "BEL_STRENGTH": "00000000000000000000000000000101",
             "NEXTPNR_BEL": "X4Y2/B0.FF0",
-            "module_not_derived": "00000000000000000000000000000001",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:32.33-32.61"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:33.7-33.35",
+            "module_not_derived": "00000000000000000000000000000001"
           },
           "port_directions": {
             "Q": "output",
@@ -465,7 +456,7 @@
           "bits": [ 110 ] ,
           "attributes": {
             "ROUTING": "X1Y0/IO1_I;X1Y0/IO1_I/0_1_B0_O;5;X1Y1/B0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:26.40-26.41",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:27.40-27.41",
             "BEL": "X1Y0/IO1"
           }
         },
@@ -474,7 +465,7 @@
           "bits": [ 104 ] ,
           "attributes": {
             "ROUTING": "X1Y1/B0_I1;X1Y1/B0_I1/B0_P1;5;X1Y1/B0_P1;X1Y1/B0_P1/-1_0_IO0_O;5;X0Y1/IO0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:20.40-20.42",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:21.40-21.42",
             "BEL": "X0Y1/IO0"
           }
         },
@@ -483,24 +474,24 @@
           "bits": [ 103 ] ,
           "attributes": {
             "ROUTING": "X1Y1/B0_I0;X1Y1/B0_I0/B0_P0;5;X1Y1/B0_P0;X1Y1/B0_P0/0_-1_IO0_O;5;X1Y0/IO0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:19.40-19.42",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:20.40-20.42",
             "BEL": "X1Y0/IO0"
           }
         },
         "c3": {
           "hide_name": 0,
-          "bits": [ 127 ] ,
+          "bits": [ 126 ] ,
           "attributes": {
             "ROUTING": "X4Y1/B0_I1;X4Y1/B0_I1/B0_P1;5;X4Y1/B0_P1;X4Y1/B0_P1/-1_0_B0_O;5;X3Y1/B0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:28.28-28.30"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:29.28-29.30"
           }
         },
         "c2": {
           "hide_name": 0,
-          "bits": [ 125 ] ,
+          "bits": [ 124 ] ,
           "attributes": {
             "ROUTING": "X2Y1/B0_I1;X2Y1/B0_I1/B0_P1;5;X2Y1/B0_P1;X2Y1/B0_P1/0_1_B0_O;5;X2Y2/B0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:28.24-28.26"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:29.24-29.26"
           }
         },
         "q3": {
@@ -508,16 +499,16 @@
           "bits": [ 109 ] ,
           "attributes": {
             "ROUTING": "X4Y0/IO1_I;X4Y0/IO1_I/0_1_B0_Q0;5;X4Y1/B0_I0;X4Y1/B0_I0/B0_P0;5;X4Y1/B0_P0;X4Y1/B0_P0/B0_Q0;5;X4Y1/B0_Q0;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:25.40-25.42",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:26.40-26.42",
             "BEL": "X4Y0/IO1"
           }
         },
         "n3": {
           "hide_name": 0,
-          "bits": [ 123 ] ,
+          "bits": [ 122 ] ,
           "attributes": {
             "ROUTING": "X4Y1/B0_D0;X4Y1/B0_D0/B0_O;5;X4Y1/B0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:28.20-28.22"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:29.20-29.22"
           }
         },
         "q2": {
@@ -525,16 +516,16 @@
           "bits": [ 108 ] ,
           "attributes": {
             "ROUTING": "X2Y0/IO1_I;X2Y0/IO1_I/0_1_B0_Q0;5;X3Y1/B0_I0;X3Y1/B0_I0/B0_P0;5;X3Y1/B0_P0;X3Y1/B0_P0/-1_0_B0_Q0;5;X2Y1/B0_I0;X2Y1/B0_I0/B0_P0;5;X2Y1/B0_P0;X2Y1/B0_P0/B0_Q0;5;X2Y1/B0_Q0;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:24.40-24.42",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:25.40-25.42",
             "BEL": "X2Y0/IO1"
           }
         },
         "n2": {
           "hide_name": 0,
-          "bits": [ 121 ] ,
+          "bits": [ 120 ] ,
           "attributes": {
             "ROUTING": "X3Y1/B0_I1;X3Y1/B0_I1/B0_P1;5;X3Y1/B0_P1;X3Y1/B0_P1/-1_0_B0_O;5;X2Y1/B0_D0;X2Y1/B0_D0/B0_O;5;X2Y1/B0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:28.16-28.18"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:29.16-29.18"
           }
         },
         "q1": {
@@ -542,16 +533,16 @@
           "bits": [ 107 ] ,
           "attributes": {
             "ROUTING": "X3Y3/IO1_I;X3Y3/IO1_I/0_-1_B0_Q0;5;X2Y2/B0_I0;X2Y2/B0_I0/B0_P1;5;X2Y2/B0_P1;X2Y2/B0_P1/1_0_B0_Q0;5;X3Y2/B0_I0;X3Y2/B0_I0/B0_P0;5;X3Y2/B0_P0;X3Y2/B0_P0/B0_Q0;5;X3Y2/B0_Q0;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:23.40-23.42",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:24.40-24.42",
             "BEL": "X3Y3/IO1"
           }
         },
         "n1": {
           "hide_name": 0,
-          "bits": [ 119 ] ,
+          "bits": [ 118 ] ,
           "attributes": {
             "ROUTING": "X2Y2/B0_I1;X2Y2/B0_I1/B0_P0;5;X2Y2/B0_P0;X2Y2/B0_P0/1_0_B0_O;5;X3Y2/B0_D0;X3Y2/B0_D0/B0_O;5;X3Y2/B0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:28.12-28.14"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:29.12-29.14"
           }
         },
         "q0": {
@@ -559,7 +550,7 @@
           "bits": [ 106 ] ,
           "attributes": {
             "ROUTING": "X4Y3/IO1_I;X4Y3/IO1_I/0_-1_B0_Q0;5;X3Y2/B0_I1;X3Y2/B0_I1/B0_P1;5;X3Y2/B0_P1;X3Y2/B0_P1/1_0_B0_Q0;5;X4Y2/B0_I0;X4Y2/B0_I0/B0_P0;5;X4Y2/B0_P0;X4Y2/B0_P0/B0_Q0;5;X4Y2/B0_Q0;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:22.40-22.42",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:23.40-23.42",
             "BEL": "X4Y3/IO1"
           }
         },
@@ -568,7 +559,7 @@
           "bits": [ 115 ] ,
           "attributes": {
             "ROUTING": "X4Y2/B0_D0;X4Y2/B0_D0/B0_O;5;X4Y2/B0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:28.8-28.10"
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:29.8-29.10"
           }
         },
         "clk": {
@@ -576,7 +567,7 @@
           "bits": [ 105 ] ,
           "attributes": {
             "ROUTING": "X2Y1/B0_C0;X2Y1/B0_C0/CLK;5;X2Y1/CLK;X2Y1/CLK/@GCLK0;5;X4Y1/B0_C0;X4Y1/B0_C0/CLK;5;X4Y1/CLK;X4Y1/CLK/@GCLK0;5;X3Y2/B0_C0;X3Y2/B0_C0/CLK;5;X3Y2/CLK;X3Y2/CLK/@GCLK0;5;X4Y2/B0_C0;X4Y2/B0_C0/CLK;5;X4Y2/CLK;X4Y2/CLK/@GCLK0;5;X0Y0/GCLK0;X5Y2/@GCLK0/IO0_O;5;X5Y2/IO0_O;;5",
-            "src": "/home/vs/.cache/tt-rpnr/repo/src/demo/demo.v:21.40-21.43",
+            "src": "/home/vs/.cache/tt-free/repo/src/demo/demo.v:22.40-22.43",
             "BEL": "X5Y2/IO0"
           }
         }

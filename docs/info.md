@@ -26,10 +26,9 @@ The fabric, the tile and the demo bitstream all come from one flow, starting fro
    configuration map (`src/demo/config_map.json`) from the spec.
 3. **Layout.** REDA synthesises, places and routes the fabric on gf180mcuD and checks the layout with DRC (design
    rule check) and LVS (layout versus schematic).
-4. **User design.** Yosys synthesises the user design (REDA has no synthesis engine of its own). The demo's cells are
-   placed by hand in `src/demo/demo.v`, because its counter carry fits this neighbour-only grid only along one path of
-   cells. REDA's router (`reda-froute`) routes the design on the chip database REDA's fabric generator writes from the
-   same spec.
+4. **User design.** Yosys synthesises the user design (REDA has no synthesis engine of its own). REDA's placer
+   (`reda-fplace`) places its cells, with only the pads pinned to the sites the tile wires them to, and REDA's router
+   (`reda-froute`) routes it, on the chip database REDA's fabric generator writes from the same spec.
 5. **Bitstream.** REDA's bitstream writer turns the routed design into the 76 configuration bits. REDA's reader turns
    a bitstream back into the configuration, and writing that configuration again gives the same bytes.
 6. **Timing.** REDA's static timing analysis (reda-time) checks the tile at the tt, ss and ff corners.
@@ -127,11 +126,11 @@ Our tests run every pin step at 50 ns (a 10 MHz `cfg_clk`). Any slower rate work
 - a 4-bit counter on `clk`, on `uo_out[3:0]` (bit 0 on `uo_out[0]`), cleared by `rst_n`;
 - `uo_out[4]` = `ui_in[0]` XOR `ui_in[1]`, combinational.
 
-It uses 7 of the 8 LUTs and 4 of the 8 flip-flops. `src/demo/demo.v` is the source, with every cell placed on its
-site by hand. Yosys synthesises it, REDA's router routes it on REDA's chip database of this fabric, and REDA's
+It uses 7 of the 8 LUTs and 4 of the 8 flip-flops. `src/demo/demo.v` is the source, with only its pads pinned to sites.
+Yosys synthesises it, REDA's placer and router place and route it on REDA's chip database of this fabric, and REDA's
 bitstream writer turns REDA's routes into the 76 bits; REDA's reader turns the bitstream back into the same
-configuration. `src/demo/routes.txt` is REDA's routing, `routed.json` the routed netlist, `demo.cfg` a readable
-listing of the configuration, and `SHA256SUMS` the checksums of these files.
+configuration. `src/demo/routes.txt` is REDA's routing, `routed.json` the routed netlist, `demo.cfg` a readable listing
+of the configuration, and `SHA256SUMS` the checksums of these files.
 
 To check the demo: load `demo.bit`, release `cfg_en`, pulse `rst_n`, then give `clk` edges. The count on
 `uo_out[3:0]` goes up by one on every rising edge and wraps after 15. Toggle `ui_in[0]` and `ui_in[1]` and watch

@@ -18,10 +18,9 @@ The fabric, the tile and the demo bitstream all come from one flow, starting fro
    configuration map (`src/demo/config_map.json`) from the spec.
 3. **Layout.** REDA synthesises, places and routes the fabric on gf180mcuD and checks the layout with DRC (design
    rule check) and LVS (layout versus schematic).
-4. **User design.** Yosys synthesises the user design (REDA has no synthesis engine of its own). The demo's cells are
-   placed by hand in `src/demo/demo.v`, because its counter carry fits this neighbour-only grid only along one path of
-   cells. REDA's router (`reda-froute`) routes the design on the chip database REDA's fabric generator writes from the
-   same spec.
+4. **User design.** Yosys synthesises the user design (REDA has no synthesis engine of its own). REDA's placer
+   (`reda-fplace`) places its cells, with only the pads pinned to the sites the tile wires them to, and REDA's router
+   (`reda-froute`) routes it, on the chip database REDA's fabric generator writes from the same spec.
 5. **Bitstream.** REDA's bitstream writer turns the routed design into the 76 configuration bits. REDA's reader turns
    a bitstream back into the configuration, and writing that configuration again gives the same bytes.
 6. **Timing.** REDA's static timing analysis (reda-time) checks the tile at the tt, ss and ff corners.
