@@ -8,9 +8,9 @@
  * tt-gf-micro8: 8 logic cells on a 4 x 2 grid, each a 2-input lookup table (LUT2) and a flip-flop, joined by
  * direct links: every LUT input is a 4-way multiplexer over the cell's own flip-flop, the outputs of the cells
  * beside it and the input pads beside it, and every output pad chooses the LUT or the flip-flop of the cell beside
- * it. Its configuration is 76 bits in one scan chain of flip-flops. A design is compiled for it by Yosys and
- * nextpnr-himbaechel with REDA's 'reda' architecture, and REDA's bitstream writer turns the routed design into the
- * 76 bits (src/demo holds the demo's bitstream, its routed netlist and the configuration map).
+ * it. Its configuration is 76 bits in one scan chain of flip-flops. A design is synthesised for it by Yosys and
+ * routed by REDA's router on REDA's chip database of the fabric, and REDA's bitstream writer turns the routes into the
+ * 76 bits (src/demo holds the demo's bitstream, its routes, its routed netlist and the configuration map).
  *
  * Pins (micro tile: clk, rst_n, ui_in, uo_out only). The host changes ui_in only while the clock it acts on is low.
  *   ui_in[7]  cfg_en: 1 = configure. The fabric's clock stops, cfg_clk shifts the chain, uo_out[7] shows its tail.

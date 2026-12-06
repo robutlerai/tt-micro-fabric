@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Robutler
 # SPDX-License-Identifier: Apache-2.0
 """The fabric tile programmed with the demo bitstream (src/demo/demo.bit, written by REDA's bitstream writer from the
-design nextpnr routed on the fabric's chip database).
+design REDA's router routed on the fabric's chip database).
 
 test_demo_bitstream: shift the 76 configuration bits in on ui_in[7:5], read them back on uo_out[7] (shifting the same
 bits in again, so reading leaves the configuration as it was) and require them equal, then run the fabric and check a

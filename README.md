@@ -18,8 +18,10 @@ The fabric, the tile and the demo bitstream all come from one flow, starting fro
    configuration map (`src/demo/config_map.json`) from the spec.
 3. **Layout.** REDA synthesises, places and routes the fabric on gf180mcuD and checks the layout with DRC (design
    rule check) and LVS (layout versus schematic).
-4. **User design.** Yosys synthesises the user design, and nextpnr-himbaechel places and routes it onto the fabric
-   using the chip database REDA's fabric generator writes from the same spec.
+4. **User design.** Yosys synthesises the user design (REDA has no synthesis engine of its own). The demo's cells are
+   placed by hand in `src/demo/demo.v`, because its counter carry fits this neighbour-only grid only along one path of
+   cells. REDA's router (`reda-froute`) routes the design on the chip database REDA's fabric generator writes from the
+   same spec.
 5. **Bitstream.** REDA's bitstream writer turns the routed design into the 76 configuration bits. REDA's reader turns
    a bitstream back into the configuration, and writing that configuration again gives the same bytes.
 6. **Timing.** REDA's static timing analysis (reda-time) checks the tile at the tt, ss and ff corners.
@@ -33,7 +35,7 @@ The fabric, the tile and the demo bitstream all come from one flow, starting fro
 | `gl/tt_um_robutler_fabric.v` | The gate-level netlist of the routed block. |
 | `src/project.v` | The tile wrapper: configuration port on `ui_in`, clock gates, pad map. |
 | `src/fabric.v` | The fabric, written by REDA's fabric generator. |
-| `src/demo/` | The demo design, its routed netlist, the configuration map, the bitstream and their checksums. |
+| `src/demo/` | The demo design, REDA's routes and the routed netlist, the configuration map, the bitstream and their checksums. |
 | `test/` | cocotb tests for the RTL and the gate-level netlist. `test/sdf/` holds the cell delays at the tt, ss and ff corners from REDA's timing analysis, used when the gate-level test is built with `SDF` defined. |
 
 The layout, the abstract and the netlist were made with REDA (synthesis, placement, routing, DRC and LVS) on
