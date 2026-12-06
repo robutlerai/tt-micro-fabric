@@ -61,16 +61,20 @@ Each cell is a LUT2 (a 2-input lookup table) and a D flip-flop:
 
 ### Layout
 
-![Layout of the tile from the submitted GDS: scan chain, logic-cell flip-flops, LUT and multiplexer logic, clock gates, power rows and pins](layout-annotated.png)
+![Layout of the tile from the submitted GDS: the eight logic-cell tiles on a 4 by 2 grid, the strip of global logic along the bottom and east edges, power rows and pins](layout-annotated.png)
 
-The tile as drawn, 151.20 x 66.64 um, rendered from the submitted GDS. Each standard cell is coloured by its role in
-the gate-level netlist: the 76 flip-flops of the configuration scan chain (the thin line follows the shift order from
-`cfg[75]`, where `cfg_data` enters, to `cfg[0]`, which `uo_out[7]` reads back), the 8 logic-cell flip-flops (named
-by their cell), the 158 gates of the LUTs and multiplexers, and the clock gates. The four Metal3 rows carry VPWR and
-VGND; the 18 pins are on the east edge.
+The tile as drawn, 151.20 x 66.64 um, rendered from the submitted GDS. The fabric is laid out as an array of eight
+identical tiles, one per logic cell, on a regular 4 x 2 grid of 34.16 x 27.44 um each, in the same positions as the
+cells in the fabric diagram. Each tile holds everything its cell is made of: its 8 configuration bits of the scan
+chain, the two input selects, the LUT, the hold gate and the cell flip-flop, 24 standard cells placed the same way in
+all eight tiles. In shift order the chain passes the top row from X4Y2 to X1Y2, then the bottom row from X1Y1 to X4Y1,
+8 bits in each tile. The strip along the bottom and east edges (dashed) holds the logic that belongs to no cell: the
+12 configuration bits and output selects of the IO tiles and the two clock gates. Each standard cell is traced in the
+colour of its tile. The four Metal3 rows carry VPWR and VGND; the 18 pins are on the east edge.
 
-The tile uses 246 logic cells of the GF180MCU 7-track 3.3 V standard-cell library (7,929 um2 of logic, 87.5 % of the
-core rows) plus well taps and fill, routed on Metal1 to Metal3.
+The tile uses 238 logic cells of the GF180MCU 7-track 3.3 V standard-cell library (7,887 um2 of logic, 87.0 % of the
+core rows: 830 um2 in each logic-cell tile and 1,249 um2 in the strip) plus well taps and fill, routed on Metal1 to
+Metal3.
 
 ### Pins
 
@@ -246,7 +250,7 @@ with random inputs. Bottom: the start of the run.
 ![One rising clk edge of the demo, RTL against gate level with SDF delays at the tt corner](sim-clock-edge-gl-sdf.png)
 
 One rising `clk` edge of the demo, count 4 to 5. In RTL the outputs change at the edge. At gate level with the tt
-corner's cell delays, `uo_out[0]` follows 2.8 ns after the edge.
+corner's cell delays, `uo_out[0]` follows 2.6 ns after the edge.
 
 Simulation (cocotb). RTL is the source; GL is the gate-level netlist from the routed layout; SDF (standard delay
 format) columns are the gate-level netlist with the cell delays from timing analysis at that corner. The demo runs
@@ -261,7 +265,7 @@ close a LUT loop; the first design (`example.bit`) checks all 8 outputs.
 | 1 bit flipped (3 tried) | 3 of 3 seen | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 | Half load at a looping configuration | 0 nets toggle | 0 | 0 | 0 | 0 |
 | First design, 24 cycles | 0 differ | 0 differ | 0 differ | 0 differ | 0 differ |
-| `clk` to `uo_out[0]` | | | 2.8 ns | 5.7 ns | 1.6 ns |
+| `clk` to `uo_out[0]` | | | 2.6 ns | 5.3 ns | 1.5 ns |
 
 In RTL every one of the 76 bits was also flipped in turn: 4 flips close a LUT loop and are caught before simulation,
 53 of the other 72 change the demo's outputs, and the 19 that do not all belong to resources the demo does not use.
@@ -271,10 +275,10 @@ outputs read at the next rising edge. Worst slack in ns:
 
 | Mode | Check | tt | ss | ff |
 |---|---|---|---|---|
-| Running (`clk` 100 ns) | setup | 46.89 | 43.71 | 48.24 |
-| Running | hold | 2.31 | 4.57 | 1.32 |
-| Configuring (`cfg_clk` 1000 ns) | setup | 503.45 | 506.41 | 502.14 |
-| Configuring | hold | 0.91 | 1.87 | 0.50 |
+| Running (`clk` 100 ns) | setup | 46.89 | 43.70 | 48.24 |
+| Running | hold | 2.29 | 4.54 | 1.34 |
+| Configuring (`cfg_clk` 1000 ns) | setup | 503.46 | 506.44 | 502.15 |
+| Configuring | hold | 0.91 | 1.86 | 0.50 |
 
 The longest path of the demo, from `ui_in[0]` through the programmed LUTs to `uo_out[4]`, is 3.1 ns (tt), 6.3 ns
 (ss) and 1.8 ns (ff). These delays use the cells' input pin loads only: **no wire resistance or capacitance was

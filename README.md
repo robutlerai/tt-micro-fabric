@@ -14,7 +14,7 @@ chain that is loaded through `ui_in[7:5]` and read back on `uo_out[7]`. See [doc
 | `lef/tt_um_robutler_fabric.lef` | The tile abstract: 18 pins on the east edge and the four Metal3 power rows. |
 | `gl/tt_um_robutler_fabric.v` | The gate-level netlist of the routed block. |
 | `src/project.v` | The tile wrapper: configuration port on `ui_in`, clock gates, pad map. |
-| `src/fabric.v` | The fabric: 8 logic cells, 24 IO sites and the 76-bit configuration chain. |
+| `src/fabric.v` | The fabric: one logic-cell tile module placed 8 times, 24 IO sites and the 76-bit configuration chain that runs through the tiles. |
 | `src/demo/` | The demo design (a 4-bit counter and an XOR), its routing and routed netlist, the configuration map, the bitstream and their checksums. |
 | `example/` | The first design of the docs: its source, its configuration listing, its bitstream, and `make_bit.py`, which turns a listing into a bitstream. |
 | `test/` | cocotb tests for the RTL and the gate-level netlist. `test/sdf/` holds the cell delays at the tt, ss and ff corners, used when the gate-level test is built with `SDF` defined. |
