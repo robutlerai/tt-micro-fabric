@@ -10,48 +10,67 @@ You can also include images in this folder and reference them in the markdown. E
 ## How it works
 
 This tile is a small FPGA (field-programmable gate array): eight logic cells whose functions and connections are set
-by a 76-bit configuration that the host shifts in through three input pins and can read back on one output pin. The
-fabric, its configuration map, the demo design and the demo bitstream come from REDA's fabric generator and
-toolchain, and the tile was designed and laid out in REDA (synthesis, placement, routing, DRC (design rule check) and
-LVS (layout versus schematic)).
+by a 76-bit configuration. The host shifts the configuration in through three input pins and can read it back on one
+output pin. Once configured, the fabric runs on `clk`, with the other input pins as its inputs and all eight output
+pins as its outputs.
 
-### Made with the REDA FPGA flow
+![Block diagram of the tile: the configuration port on ui_in, the two clock gates, the fabric core with its scan chain and logic cells, and the output pins](tile-block-diagram.png)
 
-The fabric, the tile and the demo bitstream all come from one flow, starting from one spec:
+The tile has three parts:
 
-1. **Spec.** The fabric is described in the spec `tt-gf-micro8`: a 4 x 2 grid of cells, each a LUT (lookup table)
-   with 2 inputs and one flip-flop, direct links between neighbours with 4 choices per LUT input, and an IO ring with
-   one input pad and one output pad per tile.
-2. **Fabric RTL.** REDA's fabric generator (`reda-gen-fabric`) writes the fabric RTL (`src/fabric.v`) and the
-   configuration map (`src/demo/config_map.json`) from the spec.
-3. **Layout.** REDA synthesises, places and routes the fabric on gf180mcuD and checks the layout with DRC (design
-   rule check) and LVS (layout versus schematic).
-4. **User design.** Yosys synthesises the user design (REDA has no synthesis engine of its own). REDA's placer
-   (`reda-fplace`) places its cells, with only the pads pinned to the sites the tile wires them to, and REDA's router
-   (`reda-froute`) routes it, on the chip database REDA's fabric generator writes from the same spec.
-5. **Bitstream.** REDA's bitstream writer turns the routed design into the 76 configuration bits. REDA's reader turns
-   a bitstream back into the configuration, and writing that configuration again gives the same bytes.
-6. **Timing.** REDA's static timing analysis (reda-time) checks the tile at the tt, ss and ff corners.
+- **The configuration port.** `ui_in[7]` is `cfg_en`, `ui_in[6]` is `cfg_clk` and `ui_in[5]` is `cfg_data`. While
+  `cfg_en` is 1, each rising edge of `cfg_clk` shifts `cfg_data` into a scan chain of 76 flip-flops, and `uo_out[7]`
+  shows the chain's last place, so the host can read the configuration back.
+- **Two clock gates**, each a latch and an AND gate. The chain clock runs only while `cfg_en` is 1 and the fabric
+  clock only while `cfg_en` is 0. Each latch passes its enable only while its clock is low, so a change of `cfg_en`
+  never cuts a clock pulse short.
+- **The fabric core**: the 8 logic cells, a ring of 12 IO tiles, and the scan chain that configures them. While
+  `cfg_en` is 1 every LUT output is held at 0 (`cfg_hold`), so no configuration the chain passes through while
+  shifting can close a combinational loop and oscillate.
 
 ### The fabric
 
+![The fabric: 8 logic cells on a 4 by 2 grid, the 12 IO tiles around them, the neighbour links and the tile pin on every pad](fabric-block-diagram.png)
+
 - **8 logic cells on a 4 x 2 grid** (columns X1 to X4, rows Y1 and Y2), inside a ring of 12 IO tiles. Each IO tile
-  has one input pad and one output pad.
-- **Each cell** is a LUT2 (a 2-input lookup table: a 4-bit truth table) and a D flip-flop. The flip-flop stores the
-  LUT output on the rising edge of the fabric clock and is cleared by `rst_n`.
+  has one input pad and one output pad. The diagram names the tile pin wired to every pad: `ui_in[0]` to
+  `ui_in[3]` each drive two input pads, on opposite sides of the grid.
 - **Each LUT input** is a 4-way multiplexer that picks one of: the cell's own flip-flop, the outputs of the cells next
-  to it, or the input pads next to it.
+  to it, or the input pad next to it. Four of the 16 LUT-input multiplexers offer a constant 0 as one of their four
+  choices.
 - **Each output pad** picks the LUT output or the flip-flop output of the cell next to it.
-- There is no switch box: a signal reaches only a neighbouring cell or pad. Longer paths go through LUTs.
+- There is no switch box: a signal reaches only a neighbouring cell or pad. A longer path goes through LUTs that pass
+  their input on (table 10 passes `I0`, table 12 passes `I1`).
 
 The configuration is 76 bits: 16 LUT-input selects of 2 bits (32), 12 output-pad selects of 1 bit (12) and 8 truth
-tables of 4 bits (32). It is held in one scan chain of 76 flip-flops. `src/demo/config_map.json` gives the meaning of
-every bit (which multiplexer or truth table, and which of its inputs or entries).
+tables of 4 bits (32). `src/demo/config_map.json` gives the meaning of every bit: for each multiplexer, its
+configuration bits and its inputs in select order; for each LUT, the bits of its truth table.
 
-Two clock gates, each a latch and an AND gate, separate the two modes. While `cfg_en` is 0 the fabric runs on `clk`
-and the chain is frozen. While `cfg_en` is 1 the fabric clock is stopped, `cfg_clk` shifts the chain, and every LUT
-output is held at 0, so no configuration the chain passes through while shifting can close a combinational loop and
-oscillate.
+### The logic cell
+
+![One logic cell: two 4-way input selects, the LUT2 and its truth table, the hold gate, and the flip-flop](logic-cell.png)
+
+Each cell is a LUT2 (a 2-input lookup table) and a D flip-flop:
+
+- The two input selects pick `I0` and `I1`. Each takes 2 configuration bits.
+- The LUT is a 4-bit truth table T. Its output is T[I1 * 2 + I0], so bit a of the table is the output for address a.
+  Examples: 8 is `I0 AND I1`, 14 is `I0 OR I1`, 6 is `I0 XOR I1`, 5 is `NOT I0`.
+- The flip-flop stores the LUT output on every rising edge of the fabric clock and is cleared while `rst_n` is low.
+  Both the LUT output (O) and the flip-flop output (Q) go to the neighbouring cells' input selects and to the output
+  pads, so a design uses a cell as logic, as a register, or both.
+
+### Layout
+
+![Layout of the tile from the submitted GDS: scan chain, logic-cell flip-flops, LUT and multiplexer logic, clock gates, power rows and pins](layout-annotated.png)
+
+The tile as drawn, 151.20 x 66.64 um, rendered from the submitted GDS. Each standard cell is coloured by its role in
+the gate-level netlist: the 76 flip-flops of the configuration scan chain (the thin line follows the shift order from
+`cfg[75]`, where `cfg_data` enters, to `cfg[0]`, which `uo_out[7]` reads back), the 8 logic-cell flip-flops (named
+by their cell), the 158 gates of the LUTs and multiplexers, and the clock gates. The four Metal3 rows carry VPWR and
+VGND; the 18 pins are on the east edge.
+
+The tile uses 246 logic cells of the GF180MCU 7-track 3.3 V standard-cell library (7,929 um2 of logic, 87.5 % of the
+core rows) plus well taps and fill, routed on Metal1 to Metal3.
 
 ### Pins
 
@@ -99,7 +118,7 @@ little-endian 32-bit integer (76), and the 32-byte SHA-256 of the fabric spec. B
 In Python, with `set_ui(value)` and `get_uo()` driving the pins:
 
 ```python
-def load(bits, read_back=False):
+def load(bits):
     set_ui(0x80)
     seen = []
     for b in bits:
@@ -126,24 +145,107 @@ Our tests run every pin step at 50 ns (a 10 MHz `cfg_clk`). Any slower rate work
 - a 4-bit counter on `clk`, on `uo_out[3:0]` (bit 0 on `uo_out[0]`), cleared by `rst_n`;
 - `uo_out[4]` = `ui_in[0]` XOR `ui_in[1]`, combinational.
 
-It uses 7 of the 8 LUTs and 4 of the 8 flip-flops. `src/demo/demo.v` is the source, with only its pads pinned to sites.
-Yosys synthesises it, REDA's placer and router place and route it on REDA's chip database of this fabric, and REDA's
-bitstream writer turns REDA's routes into the 76 bits; REDA's reader turns the bitstream back into the same
-configuration. `src/demo/routes.txt` is REDA's routing, `routed.json` the routed netlist, `demo.cfg` a readable listing
-of the configuration, and `SHA256SUMS` the checksums of these files.
+It uses 7 of the 8 LUTs and 4 of the 8 flip-flops. The carries into bits 2 and 3 take one LUT each: a cell reads only
+its neighbours, and no cell is next to both of the cells that hold bits 0 and 1, so the carry is computed from one
+cell's two outputs (q1 AND NOT (q1 XOR q0), which equals q1 AND q0). In `src/demo/`, `demo.v` is the Verilog source,
+`routes.txt` the routing (which multiplexer input every connection uses), `routed.json` the placed and routed
+netlist, `demo.cfg` a readable listing of the configuration (the same format as in the next section) and
+`SHA256SUMS` the checksums of these files.
 
 To check the demo: load `demo.bit`, release `cfg_en`, pulse `rst_n`, then give `clk` edges. The count on
 `uo_out[3:0]` goes up by one on every rising edge and wraps after 15. Toggle `ui_in[0]` and `ui_in[1]` and watch
 `uo_out[4]`.
 
+### A first design
+
+This walkthrough maps a small design onto the fabric by hand, so every one of the 76 bits is visible. The files are
+in `example/`, and the result is `example/example.bit`.
+
+**1. What it should do.** A 2-bit counter on `uo_out[1:0]`, and `uo_out[4]` = `ui_in[0]` AND `ui_in[1]`
+(`example/design.v`):
+
+```verilog
+always @(posedge clk or negedge rst_n)
+  if (!rst_n) count <= 2'd0;
+  else count <= count + 2'd1;
+assign y = a & b;   // a = ui_in[0], b = ui_in[1]
+```
+
+**2. Pick cells next to the pins.** From the pin table and the fabric diagram:
+
+- `uo_out[0]` is the output pad of IO tile X4Y3, which shows cell X4Y2. Cell X4Y2 holds count bit 0.
+- `uo_out[1]` is the output pad of X3Y3, which shows cell X3Y2. Cell X3Y2 holds count bit 1, and X4Y2 is its
+  neighbour, so it can read bit 0.
+- `uo_out[4]` is the output pad of X1Y0, which shows cell X1Y1. Cell X1Y1 computes the AND. `ui_in[0]` reaches it
+  through input pad X1Y0 and `ui_in[1]` through input pad X0Y1.
+
+**3. Find each select's code.** `src/demo/config_map.json` lists every multiplexer's inputs in select order. For
+example, the `I0` select of X1Y1 (`X1/Y1/B0_P0`) has the inputs X1Y1's flip-flop, X2Y1's flip-flop, X1Y2's LUT and
+input pad X1Y0, so input pad X1Y0 is code 3.
+
+| Cell | `I0` | `I1` | Truth table | Output pad |
+|---|---|---|---|---|
+| X4Y2 (count bit 0) | code 0: own flip-flop | not used | 5 = `NOT I0` | X4Y3 shows Q (`uo_out[0]`) |
+| X3Y2 (count bit 1) | code 0: own flip-flop | code 1: X4Y2's flip-flop | 6 = `I0 XOR I1` | X3Y3 shows Q (`uo_out[1]`) |
+| X1Y1 (AND) | code 3: input pad X1Y0 | code 1: input pad X0Y1 | 8 = `I0 AND I1` | X1Y0 shows O (`uo_out[4]`) |
+
+A truth table's bit a is the output for a = I1 * 2 + I0. `NOT I0` is 1 for a = 0 and a = 2, which is 0b0101 = 5.
+
+**4. Write the listing.** `example/example.cfg` holds one line per setting. Everything it does not name stays 0, so
+the other five cells output 0 and the other output pins stay 0:
+
+```text
+mux  X4/Y2/B0_P0  0  X4/Y2/B0_Q0
+lut  X4/Y2/B0.LUT 5
+mux  X3/Y2/B0_P0  0  X3/Y2/B0_Q0
+mux  X3/Y2/B0_P1  1  X4/Y2/B0_Q0
+lut  X3/Y2/B0.LUT 6
+mux  X1/Y1/B0_P0  3  X1/Y0/IO0_O
+mux  X1/Y1/B0_P1  1  X0/Y1/IO0_O
+lut  X1/Y1/B0.LUT 8
+mux  X4/Y3/IO1_I  1  X4/Y2/B0_Q0
+mux  X3/Y3/IO1_I  1  X3/Y2/B0_Q0
+mux  X1/Y0/IO1_I  0  X1/Y1/B0_O
+```
+
+The last column names the source that the code selects. The script checks it against the configuration map, so a
+wrong code stops with an error. Avoid a combinational loop: a LUT must not read, through its selects, a LUT that
+reads it back. A flip-flop output (Q) is always a safe source.
+
+**5. Make the bitstream.**
+
+```sh
+python3 example/make_bit.py example/example.cfg example/example.bit
+```
+
+It prints the 76 bits, 11 of them set. The same script turns `src/demo/demo.cfg` into a file byte-equal to
+`src/demo/demo.bit`.
+
+**6. Load it and check it.** Load `example.bit` as in "Loading a bitstream", set `ui_in` = `0x00` and pulse `rst_n`.
+Each rising `clk` edge steps `uo_out[1:0]` through 0, 1, 2, 3, 0. With `ui_in[1:0]` = 3, `uo_out[4]` is 1, and with
+any other value it is 0. `uo_out[7:5]` and `uo_out[3:2]` stay 0. The cocotb test `test_example_bitstream` in
+`test/test.py` does exactly this and passes in RTL and gate-level simulation.
+
+![The first design running at gate level with SDF delays: the 2-bit count, the AND output, and the idle pins at 0](sim-first-design.png)
+
 ### Results from our own simulation and timing analysis
 
-All numbers below come from our simulations of this tile and from REDA's static timing analysis (reda-time) of the
-REDA-routed netlist. The tile has not been measured on silicon. Corners: tt is 25 C, 3.3 V; ss is 125 C, 3.0 V; ff
-is -40 C, 3.6 V.
+All numbers below come from our simulations of this tile and from static timing analysis of the routed netlist.
+**The tile has not been measured on silicon.** Corners: tt is 25 C, 3.3 V; ss is 125 C, 3.0 V; ff is -40 C, 3.6 V.
 
-Simulation (cocotb with Icarus Verilog). RTL is the source; GL is the gate-level netlist from the routed layout;
-GL + SDF adds the cell delays reda-time computed for that corner.
+![RTL simulation of the demo: the 76-bit load, the read-back and 40 cycles of the counter and XOR running](sim-demo-rtl.png)
+
+The demo test in RTL simulation. Top: the whole test, which is the load (76 rising edges of `cfg_clk` with `cfg_en`
+= 1), the read-back (the same bits shifted in again while `uo_out[7]` shows each loaded bit), then 40 `clk` cycles
+with random inputs. Bottom: the start of the run.
+
+![One rising clk edge of the demo, RTL against gate level with SDF delays at the tt corner](sim-clock-edge-gl-sdf.png)
+
+One rising `clk` edge of the demo, count 4 to 5. In RTL the outputs change at the edge. At gate level with the tt
+corner's cell delays, `uo_out[0]` follows 2.8 ns after the edge.
+
+Simulation (cocotb). RTL is the source; GL is the gate-level netlist from the routed layout; GL + SDF (standard delay
+format) adds the cell delays from timing analysis at that corner.
 
 | Check | RTL | GL | GL + SDF tt | GL + SDF ss | GL + SDF ff |
 |---|---|---|---|---|---|
@@ -151,13 +253,14 @@ GL + SDF adds the cell delays reda-time computed for that corner.
 | Demo, 40 clock cycles with random inputs, against a model | 0 differ | 0 differ | 0 differ | 0 differ | 0 differ |
 | One configuration bit flipped (3 bits tried, one at a time) | 3 of 3 seen | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 | Load stopped half way at a configuration that would loop | 0 nets toggle | 0 | 0 | 0 | 0 |
+| First design (`example.bit`), 24 cycles, all 8 outputs | 0 differ | 0 differ | 0 differ | 0 differ | 0 differ |
 | `clk` rising edge to `uo_out[0]` | | | 2.8 ns | 5.7 ns | 1.6 ns |
 
 In RTL every one of the 76 bits was also flipped in turn: 4 flips close a LUT loop and are caught before simulation,
 53 of the other 72 change the demo's outputs, and the 19 that do not all belong to resources the demo does not use.
 
-Timing (reda-time), with the demo configuration loaded, `clk` at 10 MHz, inputs changing half a period after the
-rising edge, outputs read at the next rising edge. Worst slack in ns:
+Timing, with the demo configuration loaded, `clk` at 10 MHz, inputs changing half a period after the rising edge,
+outputs read at the next rising edge. Worst slack in ns:
 
 | Mode | Check | tt | ss | ff |
 |---|---|---|---|---|
@@ -171,12 +274,8 @@ The longest path of the demo, from `ui_in[0]` through the programmed LUTs to `uo
 extracted**, so real paths are somewhat slower. They hold for the demo configuration; another bitstream uses
 different paths.
 
-### Layout
-
-The tile is a micro tile, 151.20 x 66.64 um, with 246 logic cells of the GF180MCU 7-track 3.3 V standard-cell
-library (76 of them the configuration chain; 7,929 um2 of logic, 87.5 % of the core rows) plus well taps and fill,
-routed on Metal1 to Metal3. It passes the Tiny Tapeout precheck
-(13 of 13 checks, antenna included) and REDA's LVS against the gate-level netlist.
+The layout passes the Tiny Tapeout precheck (13 of 13 checks, antenna included) and LVS (layout versus schematic)
+against the gate-level netlist.
 
 ## External hardware
 

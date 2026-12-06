@@ -11,7 +11,9 @@ first table and the select of the q0 output pad): the read-back shows the flippe
 test_flip_sweep (RTL only): all 76 bits flipped in turn (see its docstring for the flips that close a loop).
 test_clock_to_output: the clk to uo_out[0] delay, logged (the SDF delay at gate level with SDF) and required under the
 half step. test_half_shifted_chain_is_quiet: a load stopped half way, at a configuration that would close a LUT loop,
-leaves every net of the tile still (the LUT outputs are held at 0 while cfg_en is 1).
+leaves every net of the tile still (the LUT outputs are held at 0 while cfg_en is 1). test_example_bitstream: the
+first-design example of docs/info.md (example/example.bit): a 2-bit counter on uo_out[1:0] and ui_in[0] AND ui_in[1] on
+uo_out[4], every other output 0.
 """
 import json
 import os
@@ -23,6 +25,7 @@ from cocotb.triggers import Timer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEMO = os.path.join(HERE, "..", "src", "demo")
+EXAMPLE = os.path.join(HERE, "..", "example")
 STEP = 50  # ns per half step of any clock the host drives
 GL = os.environ.get("GATES") == "yes"
 
@@ -295,3 +298,44 @@ async def test_half_shifted_chain_is_quiet(dut):
     dut._log.info(f"half-shifted chain (k = {k}; loop through {', '.join(loop_luts(mid))} with the hold off): "
                   f"{len(nets)} nets watched 100 ns, {len(moved)} toggled")
     assert not moved, f"toggled: {sorted(moved)[:10]}"
+
+
+@cocotb.test()
+async def test_example_bitstream(dut):
+    """example/example.bit (docs/info.md, "A first design"): load it, read it back, then run 24 cycles with random
+    ui_in[1:0] and check every output pin each cycle: uo_out[1:0] counts, uo_out[4] = ui_in[0] AND ui_in[1], the other
+    five pins stay 0. cfg_en stays 1 from the first step: an earlier test may have left the chain holding a
+    configuration that closes a LUT loop, and releasing cfg_en before the new bits are in would let it run."""
+    dut.rst_n.value = 1
+    dut.clk.value = 0
+    dut.ui_in.value = 0x80
+    await half()
+    bits = read_bitstream(os.path.join(EXAMPLE, "example.bit"))
+    assert len(bits) == 76
+    assert not loop_luts(bits), "the example closes a LUT loop"
+    back = await configure(dut, bits)
+    assert back == bits, f"read-back differs at {[i for i in range(76) if back[i] != bits[i]]}"
+    dut._log.info("example read-back: 76 of 76 bits equal")
+    rng = random.Random(4)
+    dut.clk.value = 0
+    dut.ui_in.value = 0x00
+    dut.rst_n.value = 0
+    await half()
+    dut.rst_n.value = 1
+    await half()
+    count, bad = 0, 0
+    for c in range(24):
+        ui = rng.randrange(0, 4)
+        dut.ui_in.value = ui
+        await half()
+        want = count | (((ui & 1) & (ui >> 1)) << 4)
+        got = pins(dut.uo_out.value, 0, 8)
+        if got != want:
+            bad += 1
+            dut._log.info(f"cycle {c}: uo_out {got:08b}, model {want:08b}")
+        dut.clk.value = 1
+        await half()
+        dut.clk.value = 0
+        count = (count + 1) & 3
+    assert bad == 0, f"{bad} of 24 cycles differ from the model"
+    dut._log.info("example: 24 cycles, counter, AND and the idle pins equal to the model")
