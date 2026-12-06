@@ -1,0 +1,588 @@
+{
+  "creator": "Next Generation Place and Route (Version nextpnr-0.11.1-reda-fabric)",
+  "modules": {
+    "top": {
+      "settings": {
+        "route": "00000000000000000000000000000001",
+        "router/tmg_ripup": "0 ",
+        "router1/useEstimate": "1 ",
+        "router1/fullCleanupReroute": "1 ",
+        "router1/cleanupReroute": "1 ",
+        "router1/maxIterCnt": "200",
+        "place": "00000000000000000000000000000001",
+        "placer1/startTemp": "1.000000",
+        "placer1/minBelsForGridPick": "64",
+        "placer1/netShareWeight": "0.000000",
+        "placer1/constraintWeight": "10.000000",
+        "placerHeap/cellPlacementTimeout": "8",
+        "placerHeap/noCtrlSet": "0 ",
+        "placerHeap/netShareWeight": "0.000000",
+        "placerHeap/parallelRefine": "0 ",
+        "pack": "00000000000000000000000000000001",
+        "synth": "00000000000000000000000000000001",
+        "placerHeap/timingWeight": "10 ",
+        "placerHeap/criticalityExponent": "2",
+        "placerHeap/beta": "0.900000",
+        "placerHeap/alpha": "0.100000",
+        "seed": "0000100000011111110100000010000100001110101100100101111000000000",
+        "arch.type": " ",
+        "arch.name": "himbaechel",
+        "placer": "heap",
+        "auto_freq": "00000000000000000000000000000000",
+        "timing_driven": "00000000000000000000000000000001",
+        "target_freq": "12000000.000000",
+        "router": "router1",
+        "timing/allowFail": "00000000000000000000000000000001",
+        "threads": "00000000000000000000000000000001"
+      },
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:18.1-50.10",
+        "hdlname": "demo"
+      },
+      "ports": {
+        "y": {
+          "direction": "output",
+          "bits": [ 110 ]
+        },
+        "q3": {
+          "direction": "output",
+          "bits": [ 109 ]
+        },
+        "q2": {
+          "direction": "output",
+          "bits": [ 108 ]
+        },
+        "q1": {
+          "direction": "output",
+          "bits": [ 107 ]
+        },
+        "q0": {
+          "direction": "output",
+          "bits": [ 106 ]
+        },
+        "clk": {
+          "direction": "input",
+          "bits": [ 105 ]
+        },
+        "a1": {
+          "direction": "input",
+          "bits": [ 104 ]
+        },
+        "a0": {
+          "direction": "input",
+          "bits": [ 103 ]
+        }
+      },
+      "cells": {
+        "y": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X1Y0/IO1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:48.19-48.21",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I": "input"
+          },
+          "connections": {
+            "I": [ 110 ]
+          }
+        },
+        "q3": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X4Y0/IO1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:25.40-25.42"
+          },
+          "port_directions": {
+            "I": "input"
+          },
+          "connections": {
+            "I": [ 109 ]
+          }
+        },
+        "q2": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X2Y0/IO1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:24.40-24.42"
+          },
+          "port_directions": {
+            "I": "input"
+          },
+          "connections": {
+            "I": [ 108 ]
+          }
+        },
+        "q1": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X3Y3/IO1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:23.40-23.42"
+          },
+          "port_directions": {
+            "I": "input"
+          },
+          "connections": {
+            "I": [ 107 ]
+          }
+        },
+        "q0": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X4Y3/IO1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:22.40-22.42"
+          },
+          "port_directions": {
+            "I": "input"
+          },
+          "connections": {
+            "I": [ 106 ]
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X5Y2/IO0",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:21.40-21.43"
+          },
+          "port_directions": {
+            "O": "output"
+          },
+          "connections": {
+            "O": [ 105 ]
+          }
+        },
+        "a1": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X0Y1/IO0",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:20.40-20.42"
+          },
+          "port_directions": {
+            "O": "output"
+          },
+          "connections": {
+            "O": [ 104 ]
+          }
+        },
+        "a0": {
+          "hide_name": 0,
+          "type": "IOB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X1Y0/IO0",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:19.40-19.42"
+          },
+          "port_directions": {
+            "O": "output"
+          },
+          "connections": {
+            "O": [ 103 ]
+          }
+        },
+        "l3": {
+          "hide_name": 0,
+          "type": "LUT",
+          "parameters": {
+            "INIT": "0110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X4Y1/B0.LUT",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:44.51-44.80"
+          },
+          "port_directions": {
+            "O": "output",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "O": [ 125 ],
+            "I1": [ 129 ],
+            "I0": [ 109 ]
+          }
+        },
+        "l2": {
+          "hide_name": 0,
+          "type": "LUT",
+          "parameters": {
+            "INIT": "0110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X2Y1/B0.LUT",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:39.51-39.80"
+          },
+          "port_directions": {
+            "O": "output",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "O": [ 123 ],
+            "I1": [ 127 ],
+            "I0": [ 108 ]
+          }
+        },
+        "l1": {
+          "hide_name": 0,
+          "type": "LUT",
+          "parameters": {
+            "INIT": "0110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X3Y2/B0.LUT",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:34.51-34.80"
+          },
+          "port_directions": {
+            "O": "output",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "O": [ 121 ],
+            "I1": [ 106 ],
+            "I0": [ 107 ]
+          }
+        },
+        "l0": {
+          "hide_name": 0,
+          "type": "LUT",
+          "parameters": {
+            "INIT": "0101"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X4Y2/B0.LUT",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:31.51-31.71"
+          },
+          "port_directions": {
+            "O": "output",
+            "I0": "input"
+          },
+          "connections": {
+            "O": [ 119 ],
+            "I0": [ 106 ]
+          }
+        },
+        "k3": {
+          "hide_name": 0,
+          "type": "LUT",
+          "parameters": {
+            "INIT": "0010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X3Y1/B0.LUT",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:42.51-42.80"
+          },
+          "port_directions": {
+            "O": "output",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "O": [ 129 ],
+            "I1": [ 123 ],
+            "I0": [ 108 ]
+          }
+        },
+        "k2": {
+          "hide_name": 0,
+          "type": "LUT",
+          "parameters": {
+            "INIT": "0010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X2Y2/B0.LUT",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:37.51-37.80"
+          },
+          "port_directions": {
+            "O": "output",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "O": [ 127 ],
+            "I1": [ 121 ],
+            "I0": [ 107 ]
+          }
+        },
+        "f3": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X4Y1/B0.FF0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:45.33-45.61"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "C": "input"
+          },
+          "connections": {
+            "Q": [ 109 ],
+            "D": [ 125 ],
+            "C": [ 105 ]
+          }
+        },
+        "f2": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X2Y1/B0.FF0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:40.33-40.61"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "C": "input"
+          },
+          "connections": {
+            "Q": [ 108 ],
+            "D": [ 123 ],
+            "C": [ 105 ]
+          }
+        },
+        "f1": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X3Y2/B0.FF0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:35.33-35.61"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "C": "input"
+          },
+          "connections": {
+            "Q": [ 107 ],
+            "D": [ 121 ],
+            "C": [ 105 ]
+          }
+        },
+        "f0": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X4Y2/B0.FF0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:32.33-32.61"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "C": "input"
+          },
+          "connections": {
+            "Q": [ 106 ],
+            "D": [ 119 ],
+            "C": [ 105 ]
+          }
+        },
+        "$abc$80$auto$blifparse.cc:557:parse_blif$81": {
+          "hide_name": 1,
+          "type": "LUT",
+          "parameters": {
+            "INIT": "0110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000110",
+            "NEXTPNR_BEL": "X1Y1/B0.LUT",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/engines/tools/fabric-himb/cells_map.v:25.26-25.73"
+          },
+          "port_directions": {
+            "O": "output",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "O": [ 110 ],
+            "I1": [ 103 ],
+            "I0": [ 104 ]
+          }
+        }
+      },
+      "netnames": {
+        "c3": {
+          "hide_name": 0,
+          "bits": [ 129 ] ,
+          "attributes": {
+            "ROUTING": "X3Y1/B0_O;;1;X4Y1/B0_P1;X4Y1/B0_P1/-1_0_B0_O;1;X4Y1/B0_I1;X4Y1/B0_I1/B0_P1;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:28.28-28.30"
+          }
+        },
+        "c2": {
+          "hide_name": 0,
+          "bits": [ 127 ] ,
+          "attributes": {
+            "ROUTING": "X2Y2/B0_O;;1;X2Y1/B0_P1;X2Y1/B0_P1/0_1_B0_O;1;X2Y1/B0_I1;X2Y1/B0_I1/B0_P1;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:28.24-28.26"
+          }
+        },
+        "q3": {
+          "hide_name": 0,
+          "bits": [ 109 ] ,
+          "attributes": {
+            "ROUTING": "X4Y1/B0_P0;X4Y1/B0_P0/B0_Q0;1;X4Y1/B0_I0;X4Y1/B0_I0/B0_P0;1;X4Y1/B0_Q0;;1;X4Y0/IO1_I;X4Y0/IO1_I/0_1_B0_Q0;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:25.40-25.42",
+            "BEL": "X4Y0/IO1"
+          }
+        },
+        "n3": {
+          "hide_name": 0,
+          "bits": [ 125 ] ,
+          "attributes": {
+            "ROUTING": "X4Y1/B0_O;;1;X4Y1/B0_D0;X4Y1/B0_D0/B0_O;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:28.20-28.22"
+          }
+        },
+        "q2": {
+          "hide_name": 0,
+          "bits": [ 108 ] ,
+          "attributes": {
+            "ROUTING": "X2Y0/IO1_I;X2Y0/IO1_I/0_1_B0_Q0;1;X2Y1/B0_P0;X2Y1/B0_P0/B0_Q0;1;X2Y1/B0_I0;X2Y1/B0_I0/B0_P0;1;X2Y1/B0_Q0;;1;X3Y1/B0_P0;X3Y1/B0_P0/-1_0_B0_Q0;1;X3Y1/B0_I0;X3Y1/B0_I0/B0_P0;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:24.40-24.42",
+            "BEL": "X2Y0/IO1"
+          }
+        },
+        "n2": {
+          "hide_name": 0,
+          "bits": [ 123 ] ,
+          "attributes": {
+            "ROUTING": "X2Y1/B0_D0;X2Y1/B0_D0/B0_O;1;X2Y1/B0_O;;1;X3Y1/B0_P1;X3Y1/B0_P1/-1_0_B0_O;1;X3Y1/B0_I1;X3Y1/B0_I1/B0_P1;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:28.16-28.18"
+          }
+        },
+        "q1": {
+          "hide_name": 0,
+          "bits": [ 107 ] ,
+          "attributes": {
+            "ROUTING": "X3Y3/IO1_I;X3Y3/IO1_I/0_-1_B0_Q0;1;X3Y2/B0_P0;X3Y2/B0_P0/B0_Q0;1;X3Y2/B0_I0;X3Y2/B0_I0/B0_P0;1;X3Y2/B0_Q0;;1;X2Y2/B0_P1;X2Y2/B0_P1/1_0_B0_Q0;1;X2Y2/B0_I0;X2Y2/B0_I0/B0_P1;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:23.40-23.42",
+            "BEL": "X3Y3/IO1"
+          }
+        },
+        "n1": {
+          "hide_name": 0,
+          "bits": [ 121 ] ,
+          "attributes": {
+            "ROUTING": "X3Y2/B0_D0;X3Y2/B0_D0/B0_O;1;X3Y2/B0_O;;1;X2Y2/B0_P0;X2Y2/B0_P0/1_0_B0_O;1;X2Y2/B0_I1;X2Y2/B0_I1/B0_P0;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:28.12-28.14"
+          }
+        },
+        "q0": {
+          "hide_name": 0,
+          "bits": [ 106 ] ,
+          "attributes": {
+            "ROUTING": "X4Y3/IO1_I;X4Y3/IO1_I/0_-1_B0_Q0;1;X4Y2/B0_P0;X4Y2/B0_P0/B0_Q0;1;X4Y2/B0_I0;X4Y2/B0_I0/B0_P0;1;X4Y2/B0_Q0;;1;X3Y2/B0_P1;X3Y2/B0_P1/1_0_B0_Q0;1;X3Y2/B0_I1;X3Y2/B0_I1/B0_P1;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:22.40-22.42",
+            "BEL": "X4Y3/IO1"
+          }
+        },
+        "n0": {
+          "hide_name": 0,
+          "bits": [ 119 ] ,
+          "attributes": {
+            "ROUTING": "X4Y2/B0_O;;1;X4Y2/B0_D0;X4Y2/B0_D0/B0_O;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:28.8-28.10"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 105 ] ,
+          "attributes": {
+            "ROUTING": "X4Y1/CLK;X4Y1/CLK/@GCLK0;1;X4Y1/B0_C0;X4Y1/B0_C0/CLK;1;X3Y2/CLK;X3Y2/CLK/@GCLK0;1;X3Y2/B0_C0;X3Y2/B0_C0/CLK;1;X4Y2/CLK;X4Y2/CLK/@GCLK0;1;X4Y2/B0_C0;X4Y2/B0_C0/CLK;1;X5Y2/IO0_O;;1;X0Y0/GCLK0;X5Y2/@GCLK0/IO0_O;1;X2Y1/CLK;X2Y1/CLK/@GCLK0;1;X2Y1/B0_C0;X2Y1/B0_C0/CLK;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:21.40-21.43",
+            "BEL": "X5Y2/IO0"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 110 ] ,
+          "attributes": {
+            "ROUTING": "X1Y1/B0_O;;1;X1Y0/IO1_I;X1Y0/IO1_I/0_1_B0_O;1",
+            "keep": "00000000000000000000000000000001",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:48.19-48.21",
+            "BEL": "X1Y0/IO1"
+          }
+        },
+        "a0": {
+          "hide_name": 0,
+          "bits": [ 103 ] ,
+          "attributes": {
+            "ROUTING": "X1Y0/IO0_O;;1;X1Y1/B0_P0;X1Y1/B0_P0/0_-1_IO0_O;1;X1Y1/B0_I1;X1Y1/B0_I1/B0_P0;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:19.40-19.42",
+            "BEL": "X1Y0/IO0"
+          }
+        },
+        "a1": {
+          "hide_name": 0,
+          "bits": [ 104 ] ,
+          "attributes": {
+            "ROUTING": "X0Y1/IO0_O;;1;X1Y1/B0_P1;X1Y1/B0_P1/-1_0_IO0_O;1;X1Y1/B0_I0;X1Y1/B0_I0/B0_P1;1",
+            "src": "/home/vs/.cache/tt-fabric/repo/src/demo/demo.v:20.40-20.42",
+            "BEL": "X0Y1/IO0"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# port	site (the IO site the tile wires that pin to: src/project.v)
+a0	X1Y0/IO0
+a1	X0Y1/IO0
+clk	X5Y2/IO0
+q0	X4Y3/IO1
+q1	X3Y3/IO1
+q2	X2Y0/IO1
+q3	X4Y0/IO1
+y	X1Y0/IO1

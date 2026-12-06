@@ -1,0 +1,713 @@
+{
+  "format": "reda.fabric.config-map/1",
+  "part": "FG-TTMICRO8",
+  "spec_sha256": "4dc48c9b652b3ecbe4dfa3f54c893901e929f310d24d7a348deb0a32f55975cf",
+  "module": "tt_um_robutler_fabric_core",
+  "bits": 76,
+  "fabric_bits": 76,
+  "order": "cfg_in enters at cfg[bits-1] and each cfg_clk edge shifts toward cfg[0]; cfg_out is cfg[0]. Bitstream bit i is shifted in i-th and ends in cfg[i]. A mux select is little-endian from its bit; a LUT truth-table bit a (address a: physical input 0 least significant) is cfg[bit + a].",
+  "muxes": [
+    {
+      "tile": "X1Y0",
+      "dst": "X1/Y0/IO1_I",
+      "bit": 0,
+      "width": 1,
+      "inputs": [
+        "X1/Y1/B0_O",
+        "X1/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X2Y0",
+      "dst": "X2/Y0/IO1_I",
+      "bit": 1,
+      "width": 1,
+      "inputs": [
+        "X2/Y1/B0_O",
+        "X2/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X3Y0",
+      "dst": "X3/Y0/IO1_I",
+      "bit": 2,
+      "width": 1,
+      "inputs": [
+        "X3/Y1/B0_O",
+        "X3/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X4Y0",
+      "dst": "X4/Y0/IO1_I",
+      "bit": 3,
+      "width": 1,
+      "inputs": [
+        "X4/Y1/B0_O",
+        "X4/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X5Y1",
+      "dst": "X5/Y1/IO1_I",
+      "bit": 4,
+      "width": 1,
+      "inputs": [
+        "X4/Y1/B0_O",
+        "X4/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X4Y1",
+      "dst": "X4/Y1/B0_P0",
+      "bit": 5,
+      "width": 2,
+      "inputs": [
+        "X4/Y1/B0_Q0",
+        "X3/Y1/B0_Q0",
+        "X4/Y2/B0_O",
+        "X4/Y0/IO0_O"
+      ]
+    },
+    {
+      "tile": "X4Y1",
+      "dst": "X4/Y1/B0_P1",
+      "bit": 7,
+      "width": 2,
+      "inputs": [
+        "0",
+        "X3/Y1/B0_O",
+        "X5/Y1/IO0_O",
+        "X4/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X3Y1",
+      "dst": "X3/Y1/B0_P0",
+      "bit": 13,
+      "width": 2,
+      "inputs": [
+        "X3/Y1/B0_Q0",
+        "X2/Y1/B0_Q0",
+        "X4/Y1/B0_O",
+        "X3/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X3Y1",
+      "dst": "X3/Y1/B0_P1",
+      "bit": 15,
+      "width": 2,
+      "inputs": [
+        "X2/Y1/B0_O",
+        "X4/Y1/B0_Q0",
+        "X3/Y2/B0_O",
+        "X3/Y0/IO0_O"
+      ]
+    },
+    {
+      "tile": "X2Y1",
+      "dst": "X2/Y1/B0_P0",
+      "bit": 21,
+      "width": 2,
+      "inputs": [
+        "X2/Y1/B0_Q0",
+        "X1/Y1/B0_Q0",
+        "X3/Y1/B0_O",
+        "X2/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X2Y1",
+      "dst": "X2/Y1/B0_P1",
+      "bit": 23,
+      "width": 2,
+      "inputs": [
+        "X1/Y1/B0_O",
+        "X3/Y1/B0_Q0",
+        "X2/Y2/B0_O",
+        "X2/Y0/IO0_O"
+      ]
+    },
+    {
+      "tile": "X1Y1",
+      "dst": "X1/Y1/B0_P0",
+      "bit": 29,
+      "width": 2,
+      "inputs": [
+        "X1/Y1/B0_Q0",
+        "X2/Y1/B0_Q0",
+        "X1/Y2/B0_O",
+        "X1/Y0/IO0_O"
+      ]
+    },
+    {
+      "tile": "X1Y1",
+      "dst": "X1/Y1/B0_P1",
+      "bit": 31,
+      "width": 2,
+      "inputs": [
+        "0",
+        "X0/Y1/IO0_O",
+        "X2/Y1/B0_O",
+        "X1/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X0Y1",
+      "dst": "X0/Y1/IO1_I",
+      "bit": 37,
+      "width": 1,
+      "inputs": [
+        "X1/Y1/B0_O",
+        "X1/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X0Y2",
+      "dst": "X0/Y2/IO1_I",
+      "bit": 38,
+      "width": 1,
+      "inputs": [
+        "X1/Y2/B0_O",
+        "X1/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X1Y2",
+      "dst": "X1/Y2/B0_P0",
+      "bit": 39,
+      "width": 2,
+      "inputs": [
+        "X1/Y2/B0_Q0",
+        "X2/Y2/B0_Q0",
+        "X1/Y3/IO0_O",
+        "X1/Y1/B0_O"
+      ]
+    },
+    {
+      "tile": "X1Y2",
+      "dst": "X1/Y2/B0_P1",
+      "bit": 41,
+      "width": 2,
+      "inputs": [
+        "0",
+        "X0/Y2/IO0_O",
+        "X2/Y2/B0_O",
+        "X1/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X2Y2",
+      "dst": "X2/Y2/B0_P0",
+      "bit": 47,
+      "width": 2,
+      "inputs": [
+        "X2/Y2/B0_Q0",
+        "X1/Y2/B0_Q0",
+        "X3/Y2/B0_O",
+        "X2/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X2Y2",
+      "dst": "X2/Y2/B0_P1",
+      "bit": 49,
+      "width": 2,
+      "inputs": [
+        "X1/Y2/B0_O",
+        "X3/Y2/B0_Q0",
+        "X2/Y3/IO0_O",
+        "X2/Y1/B0_O"
+      ]
+    },
+    {
+      "tile": "X3Y2",
+      "dst": "X3/Y2/B0_P0",
+      "bit": 55,
+      "width": 2,
+      "inputs": [
+        "X3/Y2/B0_Q0",
+        "X2/Y2/B0_Q0",
+        "X4/Y2/B0_O",
+        "X3/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X3Y2",
+      "dst": "X3/Y2/B0_P1",
+      "bit": 57,
+      "width": 2,
+      "inputs": [
+        "X2/Y2/B0_O",
+        "X4/Y2/B0_Q0",
+        "X3/Y3/IO0_O",
+        "X3/Y1/B0_O"
+      ]
+    },
+    {
+      "tile": "X4Y2",
+      "dst": "X4/Y2/B0_P0",
+      "bit": 63,
+      "width": 2,
+      "inputs": [
+        "X4/Y2/B0_Q0",
+        "X3/Y2/B0_Q0",
+        "X4/Y3/IO0_O",
+        "X4/Y1/B0_O"
+      ]
+    },
+    {
+      "tile": "X4Y2",
+      "dst": "X4/Y2/B0_P1",
+      "bit": 65,
+      "width": 2,
+      "inputs": [
+        "0",
+        "X3/Y2/B0_O",
+        "X5/Y2/IO0_O",
+        "X4/Y1/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X5Y2",
+      "dst": "X5/Y2/IO1_I",
+      "bit": 71,
+      "width": 1,
+      "inputs": [
+        "X4/Y2/B0_O",
+        "X4/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X4Y3",
+      "dst": "X4/Y3/IO1_I",
+      "bit": 72,
+      "width": 1,
+      "inputs": [
+        "X4/Y2/B0_O",
+        "X4/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X3Y3",
+      "dst": "X3/Y3/IO1_I",
+      "bit": 73,
+      "width": 1,
+      "inputs": [
+        "X3/Y2/B0_O",
+        "X3/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X2Y3",
+      "dst": "X2/Y3/IO1_I",
+      "bit": 74,
+      "width": 1,
+      "inputs": [
+        "X2/Y2/B0_O",
+        "X2/Y2/B0_Q0"
+      ]
+    },
+    {
+      "tile": "X1Y3",
+      "dst": "X1/Y3/IO1_I",
+      "bit": 75,
+      "width": 1,
+      "inputs": [
+        "X1/Y2/B0_O",
+        "X1/Y2/B0_Q0"
+      ]
+    }
+  ],
+  "luts": [
+    {
+      "tile": "X4Y1",
+      "bel": "X4/Y1/B0.LUT",
+      "bit": 9,
+      "k": 2,
+      "inputs": [
+        "X4/Y1/B0_P0",
+        "X4/Y1/B0_P1"
+      ],
+      "out": "X4/Y1/B0_O"
+    },
+    {
+      "tile": "X3Y1",
+      "bel": "X3/Y1/B0.LUT",
+      "bit": 17,
+      "k": 2,
+      "inputs": [
+        "X3/Y1/B0_P0",
+        "X3/Y1/B0_P1"
+      ],
+      "out": "X3/Y1/B0_O"
+    },
+    {
+      "tile": "X2Y1",
+      "bel": "X2/Y1/B0.LUT",
+      "bit": 25,
+      "k": 2,
+      "inputs": [
+        "X2/Y1/B0_P0",
+        "X2/Y1/B0_P1"
+      ],
+      "out": "X2/Y1/B0_O"
+    },
+    {
+      "tile": "X1Y1",
+      "bel": "X1/Y1/B0.LUT",
+      "bit": 33,
+      "k": 2,
+      "inputs": [
+        "X1/Y1/B0_P0",
+        "X1/Y1/B0_P1"
+      ],
+      "out": "X1/Y1/B0_O"
+    },
+    {
+      "tile": "X1Y2",
+      "bel": "X1/Y2/B0.LUT",
+      "bit": 43,
+      "k": 2,
+      "inputs": [
+        "X1/Y2/B0_P0",
+        "X1/Y2/B0_P1"
+      ],
+      "out": "X1/Y2/B0_O"
+    },
+    {
+      "tile": "X2Y2",
+      "bel": "X2/Y2/B0.LUT",
+      "bit": 51,
+      "k": 2,
+      "inputs": [
+        "X2/Y2/B0_P0",
+        "X2/Y2/B0_P1"
+      ],
+      "out": "X2/Y2/B0_O"
+    },
+    {
+      "tile": "X3Y2",
+      "bel": "X3/Y2/B0.LUT",
+      "bit": 59,
+      "k": 2,
+      "inputs": [
+        "X3/Y2/B0_P0",
+        "X3/Y2/B0_P1"
+      ],
+      "out": "X3/Y2/B0_O"
+    },
+    {
+      "tile": "X4Y2",
+      "bel": "X4/Y2/B0.LUT",
+      "bit": 67,
+      "k": 2,
+      "inputs": [
+        "X4/Y2/B0_P0",
+        "X4/Y2/B0_P1"
+      ],
+      "out": "X4/Y2/B0_O"
+    }
+  ],
+  "pads": [
+    {
+      "index": 0,
+      "site": "X1/Y0/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 1,
+      "site": "X1/Y0/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 2,
+      "site": "X2/Y0/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 3,
+      "site": "X2/Y0/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 4,
+      "site": "X3/Y0/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 5,
+      "site": "X3/Y0/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 6,
+      "site": "X4/Y0/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 7,
+      "site": "X4/Y0/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 8,
+      "site": "X0/Y1/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 9,
+      "site": "X0/Y1/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 10,
+      "site": "X5/Y1/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 11,
+      "site": "X5/Y1/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 12,
+      "site": "X0/Y2/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 13,
+      "site": "X0/Y2/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 14,
+      "site": "X5/Y2/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 15,
+      "site": "X5/Y2/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 16,
+      "site": "X1/Y3/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 17,
+      "site": "X1/Y3/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 18,
+      "site": "X2/Y3/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 19,
+      "site": "X2/Y3/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 20,
+      "site": "X3/Y3/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 21,
+      "site": "X3/Y3/IO1",
+      "dir": "out"
+    },
+    {
+      "index": 22,
+      "site": "X4/Y3/IO0",
+      "dir": "in"
+    },
+    {
+      "index": 23,
+      "site": "X4/Y3/IO1",
+      "dir": "out"
+    }
+  ],
+  "hardwired": [
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X1/Y1/CLK"
+    },
+    {
+      "src": "X1/Y1/B0_O",
+      "dst": "X1/Y1/B0_D0"
+    },
+    {
+      "src": "X1/Y1/CLK",
+      "dst": "X1/Y1/B0_C0"
+    },
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X2/Y1/CLK"
+    },
+    {
+      "src": "X2/Y1/B0_O",
+      "dst": "X2/Y1/B0_D0"
+    },
+    {
+      "src": "X2/Y1/CLK",
+      "dst": "X2/Y1/B0_C0"
+    },
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X3/Y1/CLK"
+    },
+    {
+      "src": "X3/Y1/B0_O",
+      "dst": "X3/Y1/B0_D0"
+    },
+    {
+      "src": "X3/Y1/CLK",
+      "dst": "X3/Y1/B0_C0"
+    },
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X4/Y1/CLK"
+    },
+    {
+      "src": "X4/Y1/B0_O",
+      "dst": "X4/Y1/B0_D0"
+    },
+    {
+      "src": "X4/Y1/CLK",
+      "dst": "X4/Y1/B0_C0"
+    },
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X1/Y2/CLK"
+    },
+    {
+      "src": "X1/Y2/B0_O",
+      "dst": "X1/Y2/B0_D0"
+    },
+    {
+      "src": "X1/Y2/CLK",
+      "dst": "X1/Y2/B0_C0"
+    },
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X2/Y2/CLK"
+    },
+    {
+      "src": "X2/Y2/B0_O",
+      "dst": "X2/Y2/B0_D0"
+    },
+    {
+      "src": "X2/Y2/CLK",
+      "dst": "X2/Y2/B0_C0"
+    },
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X3/Y2/CLK"
+    },
+    {
+      "src": "X3/Y2/B0_O",
+      "dst": "X3/Y2/B0_D0"
+    },
+    {
+      "src": "X3/Y2/CLK",
+      "dst": "X3/Y2/B0_C0"
+    },
+    {
+      "src": "X0/Y0/GCLK0",
+      "dst": "X4/Y2/CLK"
+    },
+    {
+      "src": "X4/Y2/B0_O",
+      "dst": "X4/Y2/B0_D0"
+    },
+    {
+      "src": "X4/Y2/CLK",
+      "dst": "X4/Y2/B0_C0"
+    }
+  ],
+  "extra": [],
+  "bit_roles": [
+    "X1Y0 mux X1/Y0/IO1_I sel0",
+    "X2Y0 mux X2/Y0/IO1_I sel0",
+    "X3Y0 mux X3/Y0/IO1_I sel0",
+    "X4Y0 mux X4/Y0/IO1_I sel0",
+    "X5Y1 mux X5/Y1/IO1_I sel0",
+    "X4Y1 mux X4/Y1/B0_P0 sel0",
+    "X4Y1 mux X4/Y1/B0_P0 sel1",
+    "X4Y1 mux X4/Y1/B0_P1 sel0",
+    "X4Y1 mux X4/Y1/B0_P1 sel1",
+    "X4Y1 lut B0 init0",
+    "X4Y1 lut B0 init1",
+    "X4Y1 lut B0 init2",
+    "X4Y1 lut B0 init3",
+    "X3Y1 mux X3/Y1/B0_P0 sel0",
+    "X3Y1 mux X3/Y1/B0_P0 sel1",
+    "X3Y1 mux X3/Y1/B0_P1 sel0",
+    "X3Y1 mux X3/Y1/B0_P1 sel1",
+    "X3Y1 lut B0 init0",
+    "X3Y1 lut B0 init1",
+    "X3Y1 lut B0 init2",
+    "X3Y1 lut B0 init3",
+    "X2Y1 mux X2/Y1/B0_P0 sel0",
+    "X2Y1 mux X2/Y1/B0_P0 sel1",
+    "X2Y1 mux X2/Y1/B0_P1 sel0",
+    "X2Y1 mux X2/Y1/B0_P1 sel1",
+    "X2Y1 lut B0 init0",
+    "X2Y1 lut B0 init1",
+    "X2Y1 lut B0 init2",
+    "X2Y1 lut B0 init3",
+    "X1Y1 mux X1/Y1/B0_P0 sel0",
+    "X1Y1 mux X1/Y1/B0_P0 sel1",
+    "X1Y1 mux X1/Y1/B0_P1 sel0",
+    "X1Y1 mux X1/Y1/B0_P1 sel1",
+    "X1Y1 lut B0 init0",
+    "X1Y1 lut B0 init1",
+    "X1Y1 lut B0 init2",
+    "X1Y1 lut B0 init3",
+    "X0Y1 mux X0/Y1/IO1_I sel0",
+    "X0Y2 mux X0/Y2/IO1_I sel0",
+    "X1Y2 mux X1/Y2/B0_P0 sel0",
+    "X1Y2 mux X1/Y2/B0_P0 sel1",
+    "X1Y2 mux X1/Y2/B0_P1 sel0",
+    "X1Y2 mux X1/Y2/B0_P1 sel1",
+    "X1Y2 lut B0 init0",
+    "X1Y2 lut B0 init1",
+    "X1Y2 lut B0 init2",
+    "X1Y2 lut B0 init3",
+    "X2Y2 mux X2/Y2/B0_P0 sel0",
+    "X2Y2 mux X2/Y2/B0_P0 sel1",
+    "X2Y2 mux X2/Y2/B0_P1 sel0",
+    "X2Y2 mux X2/Y2/B0_P1 sel1",
+    "X2Y2 lut B0 init0",
+    "X2Y2 lut B0 init1",
+    "X2Y2 lut B0 init2",
+    "X2Y2 lut B0 init3",
+    "X3Y2 mux X3/Y2/B0_P0 sel0",
+    "X3Y2 mux X3/Y2/B0_P0 sel1",
+    "X3Y2 mux X3/Y2/B0_P1 sel0",
+    "X3Y2 mux X3/Y2/B0_P1 sel1",
+    "X3Y2 lut B0 init0",
+    "X3Y2 lut B0 init1",
+    "X3Y2 lut B0 init2",
+    "X3Y2 lut B0 init3",
+    "X4Y2 mux X4/Y2/B0_P0 sel0",
+    "X4Y2 mux X4/Y2/B0_P0 sel1",
+    "X4Y2 mux X4/Y2/B0_P1 sel0",
+    "X4Y2 mux X4/Y2/B0_P1 sel1",
+    "X4Y2 lut B0 init0",
+    "X4Y2 lut B0 init1",
+    "X4Y2 lut B0 init2",
+    "X4Y2 lut B0 init3",
+    "X5Y2 mux X5/Y2/IO1_I sel0",
+    "X4Y3 mux X4/Y3/IO1_I sel0",
+    "X3Y3 mux X3/Y3/IO1_I sel0",
+    "X2Y3 mux X2/Y3/IO1_I sel0",
+    "X1Y3 mux X1/Y3/IO1_I sel0"
+  ]
+}
+

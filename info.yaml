@@ -1,0 +1,57 @@
+# Tiny Tapeout project information
+project:
+  title:        "Programmable logic fabric (8 LUT2 cells)"      # Project title
+  author:       "Robutler"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "A small FPGA: 8 cells of a 2-input lookup table and a flip-flop, direct links, a 76-bit configuration chain with read-back"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000000      # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies?
+  tiles: "micro"          # micro: a quarter-size experimental tile (clk, rst_n, ui_in, uo_out only)
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_robutler_fabric"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "fabric.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "fabric input (demo: a)"
+  ui[1]: "fabric input (demo: b)"
+  ui[2]: "fabric input"
+  ui[3]: "fabric input"
+  ui[4]: "fabric input"
+  ui[5]: "configuration data / fabric input"
+  ui[6]: "configuration clock / fabric input"
+  ui[7]: "configuration enable"
+
+  # Outputs
+  uo[0]: "fabric output (demo: count[0])"
+  uo[1]: "fabric output (demo: count[1])"
+  uo[2]: "fabric output (demo: count[2])"
+  uo[3]: "fabric output (demo: count[3])"
+  uo[4]: "fabric output (demo: a XOR b)"
+  uo[5]: "fabric output"
+  uo[6]: "fabric output"
+  uo[7]: "fabric output / configuration read-back"
+
+  # Bidirectional pins
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
