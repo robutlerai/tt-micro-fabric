@@ -288,6 +288,10 @@ different paths.
 The layout passes the Tiny Tapeout precheck (13 of 13 checks, antenna included) and LVS (layout versus schematic)
 against the gate-level netlist.
 
+`src/fabric.v` describes the fabric as one logic-cell tile placed 8 times. A formal equivalence check (yosys
+structural equivalence, every configuration bit and cell flip-flop paired by name) proves it is the same logic as a
+flat description of the same fabric with no tile hierarchy: 146 of 146 points proven.
+
 ## External hardware
 
 None. Any controller that can drive `ui_in` and read `uo_out` loads a bitstream.
