@@ -36,8 +36,8 @@ module tb ();
   // constants disable, so the union carries every arc either mode can exercise (an arc both modes disable keeps the
   // library model's 1 ns default and cannot change an output in either mode).
   initial begin
-    $sdf_annotate(`SDF_CFG, user_project.u_blk);
-    $sdf_annotate(`SDF_RUN, user_project.u_blk);
+    $sdf_annotate(`SDF_CFG, user_project);
+    $sdf_annotate(`SDF_RUN, user_project);
   end
 `endif
 

@@ -287,7 +287,7 @@ async def test_half_shifted_chain_is_quiet(dut):
         await half()
     dut.ui_in.value = 0x80
     await half()
-    nets = leaves(dut.user_project, 1)  # RTL: the wrapper and the fabric core; GL: the tile and the routed block (u_blk)
+    nets = leaves(dut.user_project, 1)  # RTL: the wrapper and the fabric core; GL: the flat tile
     first = [str(n.value) for n in nets]
     moved = set()
     for _ in range(200):
