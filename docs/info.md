@@ -282,8 +282,8 @@ outputs read at the next rising edge. Worst slack in ns:
 
 The longest path of the demo, from `ui_in[0]` through the programmed LUTs to `uo_out[4]`, is 3.1 ns (tt), 6.3 ns
 (ss) and 1.8 ns (ff). These delays use the cells' input pin loads only: **no wire resistance or capacitance was
-extracted**, so real paths are somewhat slower. They hold for the demo configuration; another bitstream uses
-different paths.
+extracted**, so real paths are somewhat slower. The slacks are therefore also without crosstalk; with crosstalk,
+setup and hold aren't judged. The delays hold for the demo configuration; another bitstream uses different paths.
 
 The layout passes the Tiny Tapeout precheck (13 of 13 checks, antenna included) and LVS (layout versus schematic)
 against the gate-level netlist.
