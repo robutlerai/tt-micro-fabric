@@ -288,9 +288,10 @@ setup and hold aren't judged. The delays hold for the demo configuration; anothe
 The layout passes the Tiny Tapeout precheck (13 of 13 checks, antenna included) and LVS (layout versus schematic)
 against the gate-level netlist.
 
-`src/fabric.v` describes the fabric as one logic-cell tile placed 8 times. A formal equivalence check (yosys
-structural equivalence, every configuration bit and cell flip-flop paired by name) proves it is the same logic as a
-flat description of the same fabric with no tile hierarchy: 146 of 146 points proven.
+`src/fabric.v` describes the fabric as one logic-cell tile placed 8 times. An equivalence check with Yosys 0.62
+(2026-12-23; every configuration bit and cell flip-flop paired by name) proves it is the same logic as the flat
+description without tiles, `src/fabric.v` at commit `87977e53`: 146 of 146 points proven. Seven faults planted for
+the test were all caught, one of them by a separate count of clocks. The check doesn't cover timing or the layout.
 
 ## External hardware
 
