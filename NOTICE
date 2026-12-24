@@ -1,0 +1,12 @@
+Programmable logic fabric (8 LUT2 cells) (tt_um_robutler_fabric)
+Copyright 2026 Robutler. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+These files equal those of the Tiny Tapeout digital template, https://github.com/TinyTapeout/ttgf-verilog-template (Apache-2.0):
+.devcontainer/Dockerfile, .devcontainer/copy_tt_support_tools.sh, .devcontainer/devcontainer.json, .github/workflows/test.yaml,
+.gitignore, .vscode/extensions.json, .vscode/settings.json, src/config.json, test/README.md and test/requirements.txt.
+
+This repository contains a layout and a netlist built with cells of the gf180mcu process kit (library gf180mcu_fd_sc_mcu7t5v0),
+and delay files made for the netlist with the kit's timing data: gds/tt_um_robutler_fabric.gds, gl/tt_um_robutler_fabric.v and
+test/sdf/.
+The kit and its cells: Copyright 2022 GlobalFoundries PDK Authors, licensed under the Apache License, Version 2.0 (see LICENSE).
+Source: https://github.com/google/gf180mcu-pdk
